@@ -1,0 +1,125 @@
+// src/scss/Footer.scss
+
+$footer-bg: #04041a;
+$footer-border: #1c2540;
+$footer-text: #d6dcec;
+$footer-muted: #7d869d;
+$footer-accent: #007acc;
+$footer-surface: #0a0f24;
+$footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
+
+.contactme-footer {
+  position: relative;
+  width: 100%;
+  background: $footer-bg;
+  color: $footer-text;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, $footer-accent 50%, transparent);
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem;
+  }
+
+  &__id {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__copy {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: $footer-text;
+  }
+
+  &__role {
+    font-size: 0.8rem;
+    color: $footer-muted;
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__link,
+  &__top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid $footer-border;
+    border-radius: 8px;
+    background: $footer-surface;
+    color: $footer-text;
+    font-family: $footer-mono;
+    font-size: 0.85rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: $footer-accent;
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba($footer-accent, 0.18);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $footer-accent;
+      outline-offset: 3px;
+    }
+  }
+
+  &__link {
+    padding: 0.6rem 1rem;
+  }
+
+  &__top {
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: $footer-muted;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    &__inner {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    &__id {
+      align-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__link,
+    &__top {
+      transition: none;
+    }
+  }
+}

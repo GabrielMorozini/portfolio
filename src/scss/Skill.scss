@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use './__variables' as *;
 
 .skill {
@@ -6,33 +7,165 @@
     width: 100%;
     justify-content: center;
     align-items: center;
+    margin: 10% 0;
 
+    h2 {
+        font-family: $font-main;
+        color: $color-text;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        text-transform: uppercase;
+        text-align: center;
+
+        text-shadow:
+            0 0 8px rgba($color-tertiary, 0.6),
+            0 0 20px rgba($color-tertiary, 0.5),
+            0 0 40px rgba($color-tertiary, 0.2);
+
+        opacity: 0;
+        translate: 0 1.5rem;
+        transition:
+            opacity 0.7s ease,
+            translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     .list {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        width: 70%;
         justify-content: center;
         align-items: center;
         gap: 1rem;
         margin-top: 2rem;
 
-
         article {
+            --tech-main: #{$color-primary};
+            --tech-alt: #{$color-tertiary};
+            --delay: 0s;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 0.5rem;
+            gap: 1rem;
             padding: 1rem;
             border-radius: 1rem;
+            border: 1.4px solid $color-primary;
             background-color: $color-bg;
-            transition: 0.3s ease-in-out;
-     
-            img {
+
+            // escondido por padrão
+            opacity: 0;
+            translate: 0 2.5rem;
+            scale: 0.92;
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease,
+                opacity 0.6s ease var(--delay),
+                translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay),
+                scale 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay);
+
+            @each $tech, $colors in $tech-colors {
+                &[data-tech='#{$tech}'] {
+                    $main: map.get($colors, main);
+                    $alt: map.get($colors, alt);
+
+                    --tech-main: #{$main};
+                    --tech-alt: #{if($alt, $alt, $main)};
+                }
+            }
+
+            h4 {
+                color: $color-primary;
+                transition:
+                    color 0.4s ease,
+                    text-shadow 0.4s ease;
+            }
+
+            .icon {
+                position: relative;
+                display: block;
+                flex-shrink: 0;
                 width: 4rem;
                 height: 4rem;
+            }
+
+            .icon img.icon__outline,
+            .icon img.icon__color {
+                position: absolute !important;
+                top: 0;
+                left: 0;
+                width: 100% !important;
+                height: 100% !important;
+                transition:
+                    opacity 0.5s ease,
+                    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                    filter 0.5s ease;
+            }
+
+            .icon img.icon__outline {
+                filter: url(#outline-purple) drop-shadow(0 0 3px rgba($color-primary, 0.8));
+                opacity: 1;
+            }
+
+            .icon img.icon__color {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            &:hover {
+                transform: translateY(-4px);
+                border-color: var(--tech-main);
+                box-shadow:
+                    0 0 12px color-mix(in srgb, var(--tech-main) 60%, transparent),
+                    0 0 30px color-mix(in srgb, var(--tech-alt) 35%, transparent),
+                    inset 0 0 20px color-mix(in srgb, var(--tech-main) 12%, transparent);
+
+                h4 {
+                    color: var(--tech-main);
+                    text-shadow: 0 0 10px color-mix(in srgb, var(--tech-main) 60%, transparent);
+                }
+
+                .icon img.icon__outline {
+                    opacity: 0;
+                }
+
+                .icon img.icon__color {
+                    opacity: 1;
+                    transform: scale(1);
+                    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tech-main) 70%, transparent));
+                }
             }
         }
     }
 
+    // visível: o Vue adiciona .is-visible quando a seção está na tela
+    &.is-visible {
+        h2 {
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        .list article {
+            opacity: 1;
+            translate: 0 0;
+            scale: 1;
+            // cascata: cada card entra 60ms depois do anterior
+            --delay: calc(var(--i) * 60ms + 150ms);
+        }
+    }
+}
+
+// Só desliga a animação se o sistema pedir menos movimento
+@media (prefers-reduced-motion: reduce) {
+    .skill h2,
+    .skill .list article {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        transition-delay: 0s;
+    }
 }

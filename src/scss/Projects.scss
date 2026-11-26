@@ -1,0 +1,319 @@
+@use './__variables' as *;
+
+.projects {
+  --fade: 80px;
+
+  padding: 3% 0;
+  position: relative;
+  z-index: 1;
+  background: $black;
+  color: $color-text;
+  overflow: hidden;
+  box-shadow:
+    0 -10px 40px $black,
+    0 20px 40px $black;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--fade);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to top, $black, transparent);
+    pointer-events: none;
+  }
+
+  h2 {
+    font-family: $font-main;
+    color: $color-text;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow:
+      0 0 8px rgba($color-quaternary, 0.6),
+      0 0 20px rgba($color-quaternary, 0.5),
+      0 0 40px rgba($color-quaternary, 0.2);
+  }
+}
+
+.carousel {
+  --bar: 9.5rem;
+  --ratio: calc(9 / 16);
+  --reserved: 26rem;
+
+  --media-h: max(15rem, min(calc(100cqw * var(--ratio)), calc(100dvh - var(--reserved))));
+
+  container-type: inline-size;
+  position: relative;
+  width: min(96%, 1600px);
+  margin: 1.5rem auto 0;
+
+  @media (max-width: 767px) {
+    --bar: 11rem;
+    --reserved: 29rem;
+    width: 100%;
+  }
+
+  &__stage {
+    position: relative;
+    height: calc(var(--media-h) + var(--bar));
+    overflow: hidden;
+    touch-action: pan-y; // permite scroll vertical da página, captura o swipe horizontal
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid rgba($color-text, 0.4);
+      outline-offset: 4px;
+    }
+  }
+
+  &__btn {
+    position: absolute;
+    top: calc(var(--media-h) / 2);
+    z-index: 20;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba($color-text, 0.3);
+    border-radius: 50%;
+    background: rgba($black, 0.6);
+    color: $color-text;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba($black, 0.9);
+      border-color: $color-text;
+    }
+
+    &--prev {
+      left: 1rem;
+    }
+
+    &--next {
+      right: 1rem;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  &__dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba($color-text, 0.3);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+
+    &.is-active {
+      background: $color-text;
+      transform: scale(1.3);
+    }
+  }
+}
+
+.card {
+  --shift: 0%;
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: var(--media-h);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(var(--shift));
+  transition:
+    transform 0.7s cubic-bezier(0.22, 0.8, 0.3, 1),
+    opacity 0.7s ease,
+    visibility 0s 0.7s;
+
+  &[data-pos='active'] {
+    --shift: 0%;
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  &[data-pos='prev'] {
+    --shift: -12%;
+  }
+
+  &[data-pos='next'] {
+    --shift: 12%;
+  }
+
+  &[data-pos='hidden'] {
+    --shift: 12%;
+  }
+
+  &__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    background: #111;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--img) center / cover no-repeat;
+      filter: blur(24px) brightness(0.45);
+      transform: scale(1.2);
+    }
+  }
+
+  &__img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &__info {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--bar);
+    padding: 1rem 1.25rem;
+    overflow: hidden;
+    border-radius: 0 0 8px 8px;
+    background: #000;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-bottom: 0.25rem;
+  }
+
+  &__title {
+    margin: 0 0 0.25rem;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  &__head &__title {
+    margin: 0;
+  }
+
+  &__status {
+    --status: #facc15;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0.65rem;
+    border: 1px solid var(--status);
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--status) 15%, transparent);
+    color: var(--status);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--status);
+    }
+
+    &--in-progress {
+      --status: #facc15;
+    }
+
+    &--done {
+      --status: #22c55e;
+    }
+
+    &--demo {
+      --status: #38bdf8;
+    }
+  }
+
+  &__desc {
+    margin: 0 0 0.75rem;
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    color: #b3b3b3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.75rem;
+
+    li {
+      padding: 0.1rem 0.6rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+
+    &[data-pos='active'] {
+      transition-delay: 0s;
+    }
+
+    &[data-pos='prev'],
+    &[data-pos='next'],
+    &[data-pos='hidden'] {
+      --shift: 0%;
+    }
+  }
+}

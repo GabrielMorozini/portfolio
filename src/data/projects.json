@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "MyFlix",
+    "description": "A Netflix streaming platform networking to practice front-end development and apply UX/UI concepts.",
+    "image": "my-flix.png",
+    "tags": [
+      "html",
+      "css",
+      "js"
+    ],
+    "link": "https://github.com/GabrielMorozini/Meu-layout-do-MyFlix",
+    "status": "done"
+  },
+  {
+    "id": 2,
+    "title": "Music Player",
+    "description": "A project carried out by watching the hashtag course by recreating the spotfy music player",
+    "image": "player-music.png",
+    "tags": [
+      "html",
+      "css",
+      "js"
+    ],
+    "link": "https://github.com/GabrielMorozini/player-de-musicas",
+    "status": "done"
+  },
+  {
+    "id": 4,
+    "title": "Katana no Bourei",
+    "description": "Katana no Bourei is a typing game where your sole objective is to defeat all of the samurai's enemies by using words.",
+    "image": "katana-no-bourei.png",
+    "tags": [
+      "Gamemaker",
+      "Libresprite",
+      "AI"
+    ],
+    "link": "https://github.com/GabrielMorozini/Katana-no-Bourei",
+    "status": "in-progress"
+  },
+  {
+    "id": 5,
+    "title": "Biblioteca de Alexandria",
+    "description": "Um sistema de gerenciamento de livros via terminal utilizando php puro, com o objetivo de simular uma biblioteca real",
+    "image": "alexandria.png",
+    "tags": [
+      "php",
+      "Docker"
+    ],
+    "link":"https://github.com/GabrielMorozini/Biblioteca-de-Alexandria.git",
+    "status": "done"
+  },
+  {
+    "id": 6,
+    "title": "Undead Survival",
+    "description": "Undead Survival is an action-survival game with a top-down perspective, set in a post-apocalyptic setting. The player must face hordes of zombies and survive a combat journey, aiming to eliminate all enemies from the map.",
+    "image": "undead-survival.png",
+    "tags": [
+      "python",
+      "pygame"
+    ],
+    "link":"https://github.com/GabrielMorozini/undead-survival.git",
+    "status": "demo"
+  },
+  {
+    "id": 7,
+    "title": "Baozi Store API",
+    "description": "An API to help control orders, customers, and products from a Chinese bread store",
+    "image": "baozi-store-api.png",
+    "tags": [
+      "Java",
+      "Springboot",
+      "Mysql"
+    ],
+    "link":"https://github.com/GabrielMorozini/Baozi-Store.git",
+    "status": "done"
+  },
+  {
+    "id": 8,
+    "title": "URL SHORTENER",
+    "description": "A URL shortener built with React and an API in Laravel, designed to turn long URLs into shorter, manageable links.",
+    "image": "url-shoortener.png",
+    "tags": [
+      "React",
+      "Laravel",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "link":"https://github.com/GabrielMorozini/url-shoortener.git",
+    "status": "done"
+  }
+]

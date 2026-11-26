@@ -1,3 +1,6 @@
+@use 'sass:map';
+
+//geral variables
 $color-primary: #6c3df4;
 $color-secondary: #10f94a; 
 $color-tertiary: #10b3f9; 
@@ -5,9 +8,63 @@ $color-quaternary: #f91010;
 $color-quinquennial: #def910;
 $color-Senary: #f443c5;
 $color-bg: #0f0f14; 
+$contact-bg:#030314;
 $color-text: #f5f5f5;
 $white:#fff;
 $black:#000;
+$border:#ffffff3e;
+
+//For skills
+$color-html: #e34c26;
+$color-css: #264de4;
+$color-js: #f0db4f;
+$color-scss: #cd6799;
+$color-typescript: #3178c6;
+$color-php: #777bb4;
+$color-sql: #f29111;
+$color-python1: #306998;
+$color-python2: #ffd43b;
+$color-java1: #f89820;
+$color-java2: #5382a1;
+$color-vue1: #42b883;
+$color-vue2: #35495e;
+$color-react: #61dafb;
+$color-laravel: #ff2d20;
+$color-springboot: #6db33f;
+$color-bootstrap: #7952b3;
+$color-linux: #fbc02d;
+$color-docker: #2496ed;
+$color-git: #f34f29;
+$color-gamemaker:#fff;
+
+$tech-colors: (
+    'html':        (main: $color-html),
+    'css':         (main: $color-css),
+    'scss':        (main: $color-scss),
+    'javascript':  (main: $color-js),
+    'typescript':  (main: $color-typescript),
+    'vue':         (main: $color-vue1, alt: $color-vue2),
+    'react':       (main: $color-react),
+    'bootstrap':   (main: $color-bootstrap),
+    'php':         (main: $color-php),
+    'laravel':     (main: $color-laravel),
+    'java':        (main: $color-java1, alt: $color-java2),
+    'spring-boot': (main: $color-springboot),
+    'python':      (main: $color-python1, alt: $color-python2),
+    'sql':         (main: $color-sql),
+    'linux':       (main: $color-linux),
+    'docker':      (main: $color-docker),
+    'git':         (main: $color-git),
+    'gamemaker':   (main: $color-gamemaker)
+);
+
+@function tech-color($tech, $variant: main) {
+    $entry: map.get($tech-colors, $tech);
+    @if not $entry {
+        @error 'Tecnologia "#{$tech}" não existe em $tech-colors.';
+    }
+    @return map.get($entry, $variant) or map.get($entry, main);
+}
 
 $font-main: 'Inter', sans-serif;
 
