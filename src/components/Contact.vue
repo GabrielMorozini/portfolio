@@ -1,89 +1,73 @@
 <script setup lang="ts">
-import SocialIcon from '@/components/SocialIcon.vue'
 import { computed, ref } from 'vue'
-import { canais, type Canal } from '@/ts/Contatos'
+import SocialIcon from '@/components/SocialIcon.vue'
+import { contactChannels, type Channel } from '@/ts/Contacts'
+import { profile } from '@/ts/Profile'
 
-// ====== DADOS DO CONTATO ======
-const nome = 'Gabriel Morozini'
-const status = 'disponível'
+const { name, status } = profile
 
-const hover = ref<Canal['id'] | null>(null)
-const canalAtual = computed(() => hover.value ?? '...')
+const hoveredChannel = ref<Channel['id'] | null>(null)
+const activeChannel = computed(() => hoveredChannel.value ?? '...')
 </script>
 
 <template>
-  <section class="contactme">
-    <h3>Contact me</h3>
+  <section class="contact" aria-labelledby="contact-title">
+    <h3 id="contact-title" class="contact__title">Contact me</h3>
 
-    <section class="contactme-area">
-      <section class="profile">
-        <article>
-          <img src="../assets/images/0ccd0630-2e31-4284-b4c8-88342ae6fa36.png" alt="Gabriel Morozini" />
-          <small>Gabriel Morozini</small>
-          <article class="availability">
-            <div class="status"></div>
-            <h6>disponível</h6>
-          </article>
-        </article>
+    <article class="contact__card">
+      <figure class="profile">
+        <img class="profile__image" src="../assets/images/0ccd0630-2e31-4284-b4c8-88342ae6fa36.png" :alt="name" />
+        <figcaption>
+          <p class="profile__name">{{ name }}</p>
+          <p class="profile__status">{{ status }}</p>
+        </figcaption>
+      </figure>
+
+      <section class="code-window" aria-label="Contact options">
+        <header class="code-window__tabs" aria-hidden="true">
+          <p class="code-window__tab">contact.js</p>
+        </header>
+
+        <ol class="code-window__lines">
+          <li class="code-window__line"><code><span class="token--comment">// contact.js</span></code></li>
+          <li class="code-window__line">
+            <code><span class="token--keyword">const</span> <span class="token--variable">contact</span> = {</code></li>
+          <li class="code-window__line code-window__line--indented">
+            <code><span class="token--variable">name</span>: <span class="token--string">"{{ name }}"</span>,</code>
+          </li>
+          <li class="code-window__line code-window__line--indented">
+            <code><span class="token--variable">status</span>: <span class="token--string">"{{ status }}"</span>,</code>
+          </li>
+          <li class="code-window__line code-window__line--indented">
+            <code><span class="token--variable">channels</span>: 
+<template v-for="(channel, index) in contactChannels" :key="channel.id"><span class="token--string">"{{ channel.id }}"</span><template v-if="index < contactChannels.length - 1">, </template></template>,</code>
+          </li>
+          <li class="code-window__line"><code>}</code></li>
+          <li class="code-window__line" aria-hidden="true"></li>
+          <li class="code-window__line">
+            <code><span class="token--comment">// choose how you prefer to reach me</span></code></li>
+          <li class="code-window__line"><code><span class="token--variable">contact</span>.<span
+      class="token--function">open</span>(<span class="token--string">"{{ activeChannel }}"</span>)</code></li>
+        </ol>
+
+        <address>
+          <ul class="code-window__actions">
+            <li v-for="channel in contactChannels" :key="channel.id">
+              <a class="code-window__button" :href="channel.href" :target="channel.external ? '_blank' : undefined"
+                :rel="channel.external ? 'noopener noreferrer' : undefined" @mouseenter="hoveredChannel = channel.id"
+                @mouseleave="hoveredChannel = null" @focus="hoveredChannel = channel.id" @blur="hoveredChannel = null">
+                <SocialIcon class="code-window__icon" :name="channel.id" />
+                {{ channel.label }}
+              </a>
+            </li>
+          </ul>
+        </address>
+
+        <footer class="code-window__statusbar" aria-hidden="true">
+          <small>UTF-8</small>
+        </footer>
       </section>
-
-      <section class="options-field">
-        <div class="vsc" role="region" aria-label="Formas de contato">
-          <!-- Barra de abas -->
-          <div class="vsc-tabs">
-            <div class="vsc-tab">
-              <span class="vsc-tab-icon">JS</span>
-              <span>contato.js</span>
-              <span class="vsc-tab-close" aria-hidden="true">×</span>
-            </div>
-          </div>
-
-          <!-- Editor -->
-          <div class="vsc-editor">
-            <div class="vsc-gutter" aria-hidden="true">
-              <span v-for="n in 9" :key="n">{{ n }}</span>
-            </div>
-
-            <div class="vsc-code">
-              <p><span class="c">// contato.js</span></p>
-              <p><span class="k">const</span> <span class="v">contato</span> <span class="o">=</span> {</p>
-              <p class="ind">
-                <span class="p">nome</span>: <span class="s">"{{ nome }}"</span>,
-              </p>
-              <p class="ind">
-                <span class="p">status</span>: <span class="s">"{{ status }}"</span>,
-              </p>
-              <p class="ind">
-                <span class="p">canais</span>: [<template v-for="(c, i) in canais" :key="c.id"><span class="s">"{{ c.id
-                    }}"</span><template v-if="i < canais.length - 1">, </template></template>],
-              </p>
-              <p>}</p>
-              <p>&nbsp;</p>
-              <p><span class="c">// escolha como prefere falar comigo</span></p>
-              <p>
-                <span class="v">contato</span>.<span class="f">abrir</span>(<span class="s">"{{ canalAtual
-                  }}"</span>)<span class="caret" aria-hidden="true"></span>
-              </p>
-
-              <!-- Botões de contato -->
-              <div class="vsc-actions">
-                <a v-for="c in canais" :key="c.id" class="vsc-btn" :href="c.href"
-                  :target="c.externo ? '_blank' : undefined" :rel="c.externo ? 'noopener noreferrer' : undefined"
-                  @mouseenter="hover = c.id" @mouseleave="hover = null" @focus="hover = c.id" @blur="hover = null">
-                  <SocialIcon class="vsc-ico" :name="c.id" />
-                  <span>{{ c.label }}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Barra de status -->
-          <div class="vsc-status">
-            <span class="vsc-status-right">UTF-8</span>
-          </div>
-        </div>
-      </section>
-    </section>
+    </article>
   </section>
 </template>
 

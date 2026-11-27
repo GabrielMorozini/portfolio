@@ -1,19 +1,18 @@
 @use './__variables' as *;
 
-.contactme {
+.contact {
   display: flex;
   position: relative;
   flex-direction: column;
-  width: 100%;
-  height: auto;
   justify-content: flex-start;
   align-items: center;
+  width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  background: $contact-bg;
   padding: 5% 0 0;
+  background: $contact-bg;
 
-  h3 {
+  &__title {
     font-size: 2rem;
     color: $color-text;
     text-shadow:
@@ -22,328 +21,274 @@
       0 0 40px rgba($color-quinquennial, 0.2);
   }
 
-  .contactme-area {
+  &__card {
     display: flex;
     align-items: stretch;
     width: 90%;
-    height: auto;
+    margin-bottom: 2rem;
+    padding: 1%;
     border: 2px solid $border;
     border-radius: 10px;
-    padding: 1%;
-    margin-bottom: 2rem;
-
-    .profile {
-      display: flex;
-      flex-direction: column;
-      flex: 0 0 30%;
-      width: 30%;
-      padding: 0 2% 0 0;
-
-      img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-      }
-
-      small {
-        display: block;
-        margin-top: 0.5rem;
-        color: $color-text;
-      }
-
-      .availability {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        margin-top: 0.25rem;
-
-        h6 {
-          margin: 0;
-          color: $color-text;
-        }
-      }
-
-      .status {
-        width: 0.5rem;
-        height: 0.5rem;
-        border-radius: 50%;
-        background: #22c55e;
-      }
-    }
-
-    .options-field {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-width: 0;
-      padding: 0 0 0 2%;
-      color: $color-text;
-      border-left: 3px solid $border;
-
-      // ===== Janela estilo VS Code =====
-      .vsc {
-        --vsc-bg: #0b0b1e;
-        --vsc-bg-tabs: #070716;
-        --vsc-line: #26264a;
-        --vsc-muted: #5c6370;
-        --vsc-accent: #007acc;
-
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-height: 320px;
-        background: var(--vsc-bg);
-        border: 1px solid var(--vsc-line);
-        border-radius: 8px;
-        overflow: hidden;
-        font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-        font-size: 0.95rem;
-        color: #d4d4d4;
-      }
-
-      // Abas
-      .vsc-tabs {
-        display: flex;
-        background: var(--vsc-bg-tabs);
-        border-bottom: 1px solid var(--vsc-line);
-      }
-
-      .vsc-tab {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.55rem 1rem;
-        background: var(--vsc-bg);
-        border-top: 2px solid var(--vsc-accent);
-        border-right: 1px solid var(--vsc-line);
-        font-size: 0.85rem;
-      }
-
-      .vsc-tab-icon {
-        color: #e5c07b;
-        font-size: 0.7rem;
-        font-weight: 700;
-      }
-
-      .vsc-tab-close {
-        margin-left: 0.5rem;
-        color: var(--vsc-muted);
-        font-size: 1.1rem;
-        line-height: 1;
-      }
-
-      // Editor
-      .vsc-editor {
-        display: flex;
-        flex: 1;
-        padding: 0.75rem 0;
-        overflow: auto;
-      }
-
-      .vsc-gutter {
-        display: flex;
-        flex-direction: column;
-        min-width: 3rem;
-        padding-right: 1rem;
-        text-align: right;
-        color: var(--vsc-muted);
-        user-select: none;
-        line-height: 1.7;
-      }
-
-      .vsc-code {
-        flex: 1;
-        padding-right: 1rem;
-        line-height: 1.7;
-
-        p {
-          margin: 0;
-          white-space: pre-wrap;
-        }
-
-        .ind {
-          padding-left: 2ch;
-        }
-      }
-
-      // Sintaxe
-      .c { color: #6a9955; font-style: italic; }
-      .k { color: #569cd6; }
-      .v,
-      .p { color: #9cdcfe; }
-      .s { color: #ce9178; }
-      .f { color: #dcdcaa; }
-      .o { color: #d4d4d4; }
-
-      // Cursor piscando
-      .caret {
-        display: inline-block;
-        width: 2px;
-        height: 1.1em;
-        margin-left: 2px;
-        vertical-align: text-bottom;
-        background: #aeafad;
-        animation: vsc-blink 1.06s steps(1) infinite;
-      }
-
-      // Botões
-      .vsc-actions {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 0.75rem;
-        margin-top: 1.25rem;
-      }
-
-      .vsc-btn {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.7rem 1rem;
-        background: #11112b;
-        border: 1px solid var(--vsc-line);
-        border-radius: 6px;
-        color: #d4d4d4;
-        text-decoration: none;
-        font-family: inherit;
-        font-size: 0.9rem;
-        transition:
-          border-color 0.15s,
-          background 0.15s,
-          transform 0.15s;
-
-        &:hover,
-        &:focus-visible {
-          background: #17173a;
-          border-color: var(--vsc-accent);
-          transform: translateY(-1px);
-          outline: none;
-        }
-      }
-
-      .vsc-ico {
-        width: 20px;
-        height: 20px;
-        flex-shrink: 0;
-        
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      // Barra de status
-      .vsc-status {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.3rem 0.9rem;
-        background: var(--vsc-accent);
-        color: #fff;
-        font-size: 0.75rem;
-      }
-
-      .vsc-status-right {
-        margin-left: auto;
-      }
-    }
   }
+}
 
-  // Rodapé (fica no fim da seção/página)
-  .contactme-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
+.profile {
+  flex: 0 0 30%;
+  margin: 0 2% 0 0;
+  padding: 0 2% 0 0;
+  border-right: 3px solid $border;
+  color: $color-text;
+
+  &__image {
+    display: block;
     width: 100%;
-    margin-top: auto;
-    padding: 1rem 5%;
-    border-top: 1px solid rgba(#fff, 0.15);
-    background: rgba(#000, 0.35);
-    color: $color-text;
-    font-size: 0.85rem;
-
-    nav {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      opacity: 0.8;
-      transition:
-        opacity 0.15s,
-        color 0.15s;
-
-      &:hover,
-      &:focus-visible {
-        opacity: 1;
-        color: $color-quinquennial;
-        outline: none;
-      }
-    }
+    height: auto;
+    border-radius: 8px;
   }
 
-  // Mobile: cartão em cima, editor embaixo
-  @media (max-width: 768px) {
-    .contactme-footer {
-      justify-content: center;
-      text-align: center;
-    }
-
-    .contactme-area {
-      flex-direction: column;
-      width: 94%;
-
-      .profile {
-        flex: none;
-        width: 100%;
-        padding: 0 0 1rem;
-
-        img {
-          max-height: 260px;
-          object-fit: cover;
-        }
-      }
-
-      .options-field {
-        padding: 1rem 0 0;
-        border-left: 0;
-        border-top: 3px solid $border;
-
-        .vsc {
-          font-size: 0.8rem;
-        }
-
-        .vsc-gutter {
-          min-width: 2rem;
-          padding-right: 0.5rem;
-        }
-
-        .vsc-actions {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-    }
+  &__name {
+    margin: 0.5rem 0 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .options-field .caret {
-      animation: none;
-    }
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.25rem 0 0;
 
-    .options-field .vsc-btn {
-      transition: none;
-
-      &:hover,
-      &:focus-visible {
-        transform: none;
-      }
+    &::before {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: #22c55e;
     }
   }
 }
 
-@keyframes vsc-blink {
+.code-window {
+  --vsc-bg: #0b0b1e;
+  --vsc-bg-tabs: #070716;
+  --vsc-line: #26264a;
+  --vsc-muted: #5c6370;
+  --vsc-accent: #007acc;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--vsc-bg);
+  border: 1px solid var(--vsc-line);
+  border-radius: 8px;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+  font-size: 0.95rem;
+  color: #d4d4d4;
+
+  &__tabs {
+    display: flex;
+    background: var(--vsc-bg-tabs);
+    border-bottom: 1px solid var(--vsc-line);
+  }
+
+  &__tab {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.55rem 1rem;
+    background: var(--vsc-bg);
+    border-top: 2px solid var(--vsc-accent);
+    border-right: 1px solid var(--vsc-line);
+    font-size: 0.85rem;
+
+    &::before {
+      content: 'JS';
+      color: #e5c07b;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    &::after {
+      content: '×';
+      margin-left: 0.5rem;
+      color: var(--vsc-muted);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+  }
+
+  &__lines {
+    margin: 0;
+    padding: 0.75rem 1rem 0 3.5rem;
+    list-style: none;
+    line-height: 1.7;
+    counter-reset: line;
+    overflow-x: auto;
+  }
+
+  &__line {
+    position: relative;
+    min-height: 1.7em;
+    white-space: pre-wrap;
+    counter-increment: line;
+
+    &::before {
+      content: counter(line);
+      position: absolute;
+      left: -2.5rem;
+      width: 1.5rem;
+      text-align: right;
+      color: var(--vsc-muted);
+      user-select: none;
+    }
+
+    &--indented {
+      padding-left: 2ch;
+    }
+
+    &:last-child code::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      background: #aeafad;
+      animation: caret-blink 1.06s steps(1) infinite;
+    }
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0 1rem 0.75rem;
+    list-style: none;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    background: #11112b;
+    border: 1px solid var(--vsc-line);
+    border-radius: 6px;
+    color: #d4d4d4;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition:
+      border-color 0.15s,
+      background 0.15s,
+      transform 0.15s;
+
+    &:hover,
+    &:focus-visible {
+      background: #17173a;
+      border-color: var(--vsc-accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &__statusbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding: 0.3rem 0.9rem;
+    background: var(--vsc-accent);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+}
+
+.token {
+  &--comment {
+    color: #6a9955;
+    font-style: italic;
+  }
+
+  &--keyword {
+    color: #569cd6;
+  }
+
+  &--variable {
+    color: #9cdcfe;
+  }
+
+  &--string {
+    color: #ce9178;
+  }
+
+  &--function {
+    color: #dcdcaa;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact__card {
+    flex-direction: column;
+    width: 94%;
+  }
+
+  .profile {
+    flex: none;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 0 0 1rem;
+    border-right: 0;
+    border-bottom: 3px solid $border;
+
+    &__image {
+      max-height: 260px;
+      object-fit: cover;
+    }
+  }
+
+  .code-window {
+    font-size: 0.8rem;
+
+    &__lines {
+      padding-left: 2.5rem;
+    }
+
+    &__line::before {
+      left: -2rem;
+      width: 1.2rem;
+    }
+
+    &__actions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-window__line:last-child code::after {
+    animation: none;
+  }
+
+  .code-window__button {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+@keyframes caret-blink {
   50% {
     opacity: 0;
   }

@@ -1,29 +1,15 @@
 <script setup lang="ts">
 import '@/scss/Footer.scss'
 import SocialIcon from '@/components/SocialIcon.vue'
-import type { IconName } from '@/ts/Icons'
-import { links } from '@/ts/Contatos'
+import { footerChannels } from '@/ts/Contacts'
+import { profile } from '@/ts/Profile'
 
-interface Rede {
-  label: string
-  href: string
-  icon: IconName
-}
+const { name, role } = profile
+const year = new Date().getFullYear()
 
-const nome = 'Gabriel Morozini'
-const ano = new Date().getFullYear()
-
-const redes: Rede[] = [
-  { label: 'GitHub', href: links.github, icon: 'github' },
-  { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' },
-  { label: 'Instagram', href: links.instagram, icon: 'instagram' },
-  { label: 'WhatsApp', href: links.whatsapp, icon: 'whatsapp' },
-  { label: 'E-mail', href: links.email, icon: 'email' }
-]
-
-function voltarAoTopo() {
-  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduzirMovimento ? 'auto' : 'smooth' })
+function scrollToTop() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
 }
 </script>
 
@@ -31,36 +17,25 @@ function voltarAoTopo() {
   <footer class="contactme-footer">
     <div class="contactme-footer__inner">
       <div class="contactme-footer__id">
-        <small class="contactme-footer__copy">© {{ ano }} {{ nome }}</small>
-        <span class="contactme-footer__role">Desenvolvedor Full Stack</span>
+        <small class="contactme-footer__copy">© {{ year }} {{ name }}</small>
+        <span class="contactme-footer__role">{{ role }}</span>
       </div>
 
-      <nav class="contactme-footer__nav" aria-label="Redes sociais">
+      <nav class="contactme-footer__nav" aria-label="Social links">
         <a
-          v-for="r in redes"
-          :key="r.label"
+          v-for="channel in footerChannels"
+          :key="channel.id"
           class="contactme-footer__link"
-          :href="r.href"
-          target="_blank"
-          rel="noopener noreferrer"
+          :href="channel.href"
+          :target="channel.external ? '_blank' : undefined"
+          :rel="channel.external ? 'noopener noreferrer' : undefined"
         >
-          <SocialIcon class="contactme-footer__icon" :name="r.icon" />
-          <span>{{ r.label }}</span>
+          <SocialIcon class="contactme-footer__icon" :name="channel.id" />
+          <span>{{ channel.label }}</span>
         </a>
 
-        <button
-          type="button"
-          class="contactme-footer__top"
-          aria-label="Voltar ao topo"
-          @click="voltarAoTopo"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            aria-hidden="true"
-            focusable="false"
-          >
+        <button type="button" class="contactme-footer__top" aria-label="Back to top" @click="scrollToTop">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
             <path
               d="M6 14l6-6 6 6"
               fill="none"
