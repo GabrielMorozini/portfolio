@@ -1,54 +1,89 @@
-# portifolio
+# Gabriel Morozini | Portfolio
 
-This template should help get you started developing with Vue 3 in Vite.
+Personal portfolio developed to present my background, technical skills, projects and experience in software development.
 
-## Recommended IDE Setup
+The project combines a retrofuturistic visual identity inspired by 1970s science fiction with a modern and responsive interface.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Technologies
 
-## Recommended Browser Setup
+- **Vue.js** — Component-based interface development.
+- **TypeScript** — Static typing and code maintainability.
+- **SCSS** — Modular styling and responsive layouts.
+- **Vite** — Development environment and build tool.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Features
 
-## Type Support for `.vue` Imports in TS
+- Responsive layout for desktop and mobile devices.
+- Semantic HTML structure.
+- Component-based architecture.
+- Modular SCSS organization.
+- Project showcase.
+- Contact and social media links.
+- Retro-futuristic visual identity.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Project Structure
 
-## Customize configuration
+```text
+src/
+├── assets/
+│   └── images/
+├── components/
+├── scss/
+│   ├── _mixins.scss
+│   ├── __variables.scss
+│   └── ...
+├── App.vue
+└── main.ts
+```
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Getting Started
 
-## Project Setup
+### Prerequisites
 
-```sh
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/GabrielMorozini/portfolio.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd portfolio
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Start the development server:
 
-```sh
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### Production Build
 
-```sh
+```bash
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## About
 
-```sh
-npm run test:unit
-```
+I'm a Full Stack Developer student interested in software development, web technologies and cybersecurity.
 
-### Lint with [ESLint](https://eslint.org/)
+This portfolio is an ongoing project, continuously improved through refactoring, experimentation and the application of software development best practices.
 
-```sh
-npm run lint
-```
+## Author
+
+**Gabriel Morozini**
+
+- GitHub: [@GabrielMorozini](https://github.com/GabrielMorozini)
+- Email: gabriel.morozini.ti@gmail.com
