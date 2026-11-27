@@ -1,5 +1,5 @@
 <template>
-    <section class="about">
+    <section id="about" class="about">
         <article class="about-me">
             <h3>Who am i?</h3>
             <p>I am an Internet Computer Technician graduated from Colégio Estadual Ana Vanda Bassara, I am a full stack

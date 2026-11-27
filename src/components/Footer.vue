@@ -3,6 +3,7 @@ import '@/scss/Footer.scss'
 import SocialIcon from '@/components/SocialIcon.vue'
 import { footerChannels } from '@/ts/Contacts'
 import { profile } from '@/ts/Profile'
+import { resume } from '@/ts/Resume'
 
 const { name, role } = profile
 const year = new Date().getFullYear()
@@ -22,6 +23,15 @@ function scrollToTop() {
       </div>
 
       <nav class="contactme-footer__nav" aria-label="Social links">
+        <a
+          class="contactme-footer__link contactme-footer__link--resume"
+          :href="resume.href"
+          :download="resume.fileName"
+        >
+          <SocialIcon class="contactme-footer__icon" name="download" />
+          <span>{{ resume.label }}</span>
+        </a>
+
         <a
           v-for="channel in footerChannels"
           :key="channel.id"

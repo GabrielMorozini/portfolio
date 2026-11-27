@@ -11,7 +11,7 @@ const activeChannel = computed(() => hoveredChannel.value ?? '...')
 </script>
 
 <template>
-  <section class="contact" aria-labelledby="contact-title">
+  <section id="contact" class="contact" aria-labelledby="contact-title">
     <h3 id="contact-title" class="contact__title">Contact me</h3>
 
     <article class="contact__card">

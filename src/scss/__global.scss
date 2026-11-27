@@ -15,6 +15,10 @@ body,
   min-height: 100vh;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: $font-main;
   background-color: $color-bg;

@@ -6,7 +6,7 @@ const { target: sectionRef, isVisible } = useInView()
 </script>
 
 <template>
-    <section ref="sectionRef" class="skill" :class="{ 'is-visible': isVisible }">
+    <section id="skills" ref="sectionRef" class="skill" :class="{ 'is-visible': isVisible }">
         <svg width="0" height="0" style="position: absolute" aria-hidden="true">
             <filter id="outline-purple" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
                 <feMorphology in="SourceAlpha" operator="dilate" radius="1.5" result="dilated" />
