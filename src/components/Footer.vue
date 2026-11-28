@@ -1,37 +1,25 @@
 <script setup lang="ts">
 import '@/scss/Footer.scss'
 import SocialIcon from '@/components/SocialIcon.vue'
-import { footerChannels } from '@/ts/Contacts'
-import { profile } from '@/ts/Profile'
-import { resume } from '@/ts/Resume'
+import { useFooter } from '@/ts/useFooter'
 
-const { name, role } = profile
-const year = new Date().getFullYear()
-
-function scrollToTop() {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
-}
+const { name, role, year, navLinks, footerChannels, scrollToTop } = useFooter()
 </script>
 
 <template>
   <footer class="contactme-footer">
-    <div class="contactme-footer__inner">
-      <div class="contactme-footer__id">
+    <section class="contactme-footer__inner">
+      <article class="contactme-footer__id">
         <small class="contactme-footer__copy">© {{ year }} {{ name }}</small>
-        <span class="contactme-footer__role">{{ role }}</span>
-      </div>
+        <p class="contactme-footer__role">{{ role }}</p>
+        <p class="contactme-footer__built">Built with Vue 3 + TypeScript + SCSS</p>
+      </article>
+
+      <nav class="contactme-footer__menu" aria-label="Footer navigation">
+        <a v-for="item in navLinks" :key="item.href" :href="item.href">{{ item.label }}</a>
+      </nav>
 
       <nav class="contactme-footer__nav" aria-label="Social links">
-        <a
-          class="contactme-footer__link contactme-footer__link--resume"
-          :href="resume.href"
-          :download="resume.fileName"
-        >
-          <SocialIcon class="contactme-footer__icon" name="download" />
-          <span>{{ resume.label }}</span>
-        </a>
-
         <a
           v-for="channel in footerChannels"
           :key="channel.id"
@@ -39,9 +27,10 @@ function scrollToTop() {
           :href="channel.href"
           :target="channel.external ? '_blank' : undefined"
           :rel="channel.external ? 'noopener noreferrer' : undefined"
+          :aria-label="channel.label"
+          :title="channel.label"
         >
           <SocialIcon class="contactme-footer__icon" :name="channel.id" />
-          <span>{{ channel.label }}</span>
         </a>
 
         <button type="button" class="contactme-footer__top" aria-label="Back to top" @click="scrollToTop">
@@ -57,6 +46,6 @@ function scrollToTop() {
           </svg>
         </button>
       </nav>
-    </div>
+    </section>
   </footer>
 </template>

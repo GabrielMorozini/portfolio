@@ -1,14 +1,4 @@
-<script setup lang="ts">
-import { computed, ref } from 'vue'
-import SocialIcon from '@/components/SocialIcon.vue'
-import { contactChannels, type Channel } from '@/ts/Contacts'
-import { profile } from '@/ts/Profile'
-
-const { name, status } = profile
-
-const hoveredChannel = ref<Channel['id'] | null>(null)
-const activeChannel = computed(() => hoveredChannel.value ?? '...')
-</script>
+<script lang="ts" src="../ts/Contact.ts"></script>
 
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-title">
@@ -29,25 +19,61 @@ const activeChannel = computed(() => hoveredChannel.value ?? '...')
         </header>
 
         <ol class="code-window__lines">
-          <li class="code-window__line"><code><span class="token--comment">// contact.js</span></code></li>
           <li class="code-window__line">
-            <code><span class="token--keyword">const</span> <span class="token--variable">contact</span> = {</code></li>
+            <code>
+              <span class="token--comment">// contact.js</span>
+            </code>
+          </li>
+
+          <li class="code-window__line">
+            <code>
+              <span class="token--keyword">const</span> 
+              <span class="token--variable">contact</span> = {
+            </code>
+          </li>
+
           <li class="code-window__line code-window__line--indented">
-            <code><span class="token--variable">name</span>: <span class="token--string">"{{ name }}"</span>,</code>
+            <code>
+              <span class="token--variable">name</span>: 
+              <span class="token--string">"{{ name }}"</span>,
+            </code>
           </li>
           <li class="code-window__line code-window__line--indented">
-            <code><span class="token--variable">status</span>: <span class="token--string">"{{ status }}"</span>,</code>
+            <code>
+              <span class="token--variable">status</span>: 
+              <span class="token--string">"{{ status }}"</span>,
+            </code>
           </li>
+
           <li class="code-window__line code-window__line--indented">
-            <code><span class="token--variable">channels</span>: 
-<template v-for="(channel, index) in contactChannels" :key="channel.id"><span class="token--string">"{{ channel.id }}"</span><template v-if="index < contactChannels.length - 1">, </template></template>,</code>
+            <code>
+              <span class="token--variable">channels</span>: 
+
+              <template v-for="(channel, index) in contactChannels" :key="channel.id">
+                <span class="token--string">"{{ channel.id }}"</span>
+                <template v-if="index < contactChannels.length - 1">, </template>
+</template>,
+</code>
           </li>
-          <li class="code-window__line"><code>}</code></li>
+
+          <li class="code-window__line">
+            <code>}</code>
+          </li>
+
           <li class="code-window__line" aria-hidden="true"></li>
+
           <li class="code-window__line">
-            <code><span class="token--comment">// choose how you prefer to reach me</span></code></li>
-          <li class="code-window__line"><code><span class="token--variable">contact</span>.<span
-      class="token--function">open</span>(<span class="token--string">"{{ activeChannel }}"</span>)</code></li>
+            <code>
+    <span class="token--comment">// choose how you prefer to reach me</span>
+  </code>
+          </li>
+          <li class="code-window__line">
+            <code>
+    <span class="token--variable">contact</span>.
+    <span class="token--function">open</span>(
+    <span class="token--string">"{{ activeChannel }}"</span>)
+  </code>
+          </li>
         </ol>
 
         <address>

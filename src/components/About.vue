@@ -20,5 +20,4 @@
 </template>
 
 <script lang="ts" src="../ts/About.ts"></script>
-
 <style lang="scss" src="../scss/About.scss"></style>

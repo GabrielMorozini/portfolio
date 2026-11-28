@@ -1,18 +1,14 @@
 <template>
-    <section class="banner">
+    <section id="home" class="banner">
         <article class="main-content">
 
             <p class="eyebrow">
                 // FULL STACK DEVELOPER
             </p>
-
             <h1>Gabriel</h1>
-
             <h2>Morozini</h2>
-
             <article>
                 <h4 class="typewriter" :aria-label="fullText">
-                    <!-- reserva a altura do texto completo, em qualquer largura de tela -->
                     <span class="ghost" aria-hidden="true">{{ fullText }}</span>
                     <span class="typed" aria-hidden="true">{{ typedText }}<span class="cursor"></span></span>
                 </h4>
@@ -28,12 +24,7 @@
                     </a>
                 </article>
 
-                <!-- Download do currículo (PDF em public/curriculo-gabriel-morozini.pdf) -->
-                <a
-                    class="resume-btn"
-                    href="/curriculo-gabriel-morozini.pdf"
-                    download="Gabriel-Morozini-Resume.pdf"
-                >
+                <a class="resume-btn" href="/cv.pdf" download="cv.pdf">
                     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                         <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" fill="currentColor" />
                     </svg>
@@ -45,5 +36,4 @@
 </template>
 
 <script lang="ts" src="../ts/Hero.ts"></script>
-
 <style lang="scss" src="../scss/Hero.scss"></style>

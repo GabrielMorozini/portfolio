@@ -1,19 +1,18 @@
 // src/scss/Footer.scss
+@use './__variables' as *;
 
-$footer-bg: #04041a;
-$footer-border: #1c2540;
-$footer-text: #d6dcec;
-$footer-muted: #7d869d;
-$footer-accent: #007acc;
-$footer-surface: #0a0f24;
-$footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
+$footer-bg: rgb(15, 15, 20); // troque pela cor de fundo do Contact para a emenda ficar contínua
+$footer-surface: rgba(255, 255, 255, 0.03);
+$footer-border: rgba(107, 61, 244, 0.25);
+$footer-muted: rgba(255, 255, 255, 0.5);
 
 .contactme-footer {
   position: relative;
   width: 100%;
-  background: $footer-bg;
-  color: $footer-text;
+  background-color: $footer-bg;
+  color: $color-text;
 
+  // linha de topo com brilho roxo sutil
   &::before {
     content: '';
     position: absolute;
@@ -21,7 +20,8 @@ $footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, $footer-accent 50%, transparent);
+    background: linear-gradient(90deg, transparent, $color-primary 50%, transparent);
+    opacity: 0.7;
   }
 
   &__inner {
@@ -38,23 +38,79 @@ $footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+    flex-shrink: 0;
   }
 
   &__copy {
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    color: $footer-text;
+    white-space: nowrap;
+    color: $color-text;
   }
 
   &__role {
     font-size: 0.8rem;
+    white-space: nowrap;
     color: $footer-muted;
+  }
+
+  &__built {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: $footer-muted;
+    opacity: 0.7;
+  }
+
+  // links de navegação
+  &__menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+
+    a {
+      position: relative;
+      padding: 0.25rem 0;
+      color: $footer-muted;
+      font-size: 0.85rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: $color-primary;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        color: $white;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $color-tertiary;
+        outline-offset: 3px;
+      }
+    }
   }
 
   &__nav {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.75rem;
   }
 
@@ -62,41 +118,32 @@ $footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
   &__top {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
     border: 1px solid $footer-border;
     border-radius: 8px;
     background: $footer-surface;
-    color: $footer-text;
-    font-family: $footer-mono;
-    font-size: 0.85rem;
+    color: $color-text;
     text-decoration: none;
     cursor: pointer;
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.2s ease;
+    transition: all 0.3s ease;
 
     &:hover {
-      border-color: $footer-accent;
-      color: #fff;
-      box-shadow: 0 0 0 3px rgba($footer-accent, 0.18);
+      border-color: $color-primary;
+      color: $white;
+      box-shadow: 0 0 6px $color-primary;
     }
 
     &:focus-visible {
-      outline: 2px solid $footer-accent;
+      outline: 2px solid $color-tertiary;
       outline-offset: 3px;
     }
   }
 
-  &__link {
-    padding: 0.6rem 1rem;
-  }
-
   &__top {
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
     color: $footer-muted;
   }
 
@@ -104,7 +151,7 @@ $footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
     flex-shrink: 0;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 900px) {
     &__inner {
       flex-direction: column;
       text-align: center;
@@ -114,11 +161,17 @@ $footer-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, Consolas, monospace;
     &__id {
       align-items: center;
     }
+
+    &__nav {
+      justify-content: center;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     &__link,
-    &__top {
+    &__top,
+    &__menu a,
+    &__menu a::after {
       transition: none;
     }
   }
