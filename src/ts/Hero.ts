@@ -1,8 +1,8 @@
 import { defineComponent, ref, onMounted, onBeforeUnmount } from 'vue'
 
 const FULL_TEXT = 'Full Stack Developer, Beginner Game Developer, and Cybersecurity Learner'
-const START_DELAY = 600 // espera antes de começar a digitar (ms)
-const TYPE_SPEED = 55 // tempo base entre letras (ms)
+const START_DELAY = 600 
+const TYPE_SPEED = 55 
 
 export default defineComponent({
     name: 'Hero',
@@ -16,13 +16,11 @@ export default defineComponent({
 
             typedText.value = FULL_TEXT.slice(0, typedText.value.length + 1)
 
-            // Pequena variação no ritmo para parecer digitação humana
             const delay = TYPE_SPEED + Math.random() * 60
             timer = setTimeout(typeNext, delay)
         }
 
         onMounted(() => {
-            // Respeita quem prefere menos animação
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 typedText.value = FULL_TEXT
                 return

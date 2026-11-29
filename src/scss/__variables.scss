@@ -7,12 +7,47 @@ $color-tertiary: #10b3f9;
 $color-quaternary: #f91010; 
 $color-quinquennial: #def910;
 $color-Senary: #f443c5;
-$color-bg: #0f0f14; 
+$color-bg: #000000; 
 $contact-bg:#030314;
 $color-text: #f5f5f5;
 $white:#fff;
 $black:#000;
 $border:#ffffff3e;
+
+//vscode
+$vsc-bg: #0b0b1e;
+$vsc-bg-tabs: #070716;
+$vsc-line: #26264a;
+$vsc-muted: #5c6370;
+$vsc-accent: #007acc;
+$orange:#e5c07b;
+$typist:#aeafad;
+$button:#11112b;
+$button-hover:#17173a;
+$comment:#6a9955;
+$keyword:#569cd6;
+$variable:#9cdcfe;
+$color-string:#ce9178;
+$function:#dcdcaa;
+
+//footer
+$footer-bg: $color-bg; // troque por $contact-bg se quiser emenda contínua com a seção Contact
+
+//header
+$header-bg: rgba(8, 8, 12, 0.674);
+$header-bg-scrolled: rgba(8, 8, 12, 0.85);
+
+//banner
+$banner-glow: rgba(21, 26, 84, 0.685);
+$banner-button-bg: #060606a5;
+
+//projects
+$project-media-bg: #111;
+$project-desc: #b3b3b3;
+$project-tag-bg: rgba(255, 255, 255, 0.15);
+$status-in-progress: #facc15;
+$status-done: #22c55e;
+$status-demo: #38bdf8;
 
 //For skills
 $color-html: #e34c26;
@@ -35,7 +70,6 @@ $color-bootstrap: #7952b3;
 $color-linux: #fbc02d;
 $color-docker: #2496ed;
 $color-git: #f34f29;
-$color-gamemaker:#fff;
 
 $tech-colors: (
     'html':        (main: $color-html),
@@ -55,7 +89,7 @@ $tech-colors: (
     'linux':       (main: $color-linux),
     'docker':      (main: $color-docker),
     'git':         (main: $color-git),
-    'gamemaker':   (main: $color-gamemaker)
+    'gamemaker':   (main: $white)
 );
 
 @function tech-color($tech, $variant: main) {
@@ -69,3 +103,19 @@ $tech-colors: (
 $font-main: 'Inter', sans-serif;
 
 $breakpoint-md: 768px;
+
+//mixins
+@mixin section-title($glow) {
+    font-family: $font-main;
+    color: $color-text;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow:
+        0 0 8px rgba($glow, 0.6),
+        0 0 20px rgba($glow, 0.5),
+        0 0 40px rgba($glow, 0.2);
+}

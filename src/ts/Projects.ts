@@ -44,7 +44,7 @@ export function useCarousel(count: number) {
   }
 
   const goTo = (i: number) => {
-    index.value = i
+    if (i >= 0 && i < count) index.value = i
   }
 
   const positionOf = (i: number): SlidePosition => {

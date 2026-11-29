@@ -12,11 +12,8 @@ export function useHeader() {
     const currentTrack = ref(0)
     const audio = ref<HTMLAudioElement | null>(null)
 
-    // progresso da música em porcentagem (0 a 100)
     const progress = ref(0)
 
-    // guarda qual faixa já está carregada no <audio>,
-    // para não reiniciar a música ao dar pause/play
     let loadedTrack = -1
 
     const updateProgress = () => {
@@ -38,13 +35,15 @@ export function useHeader() {
         if (loadedTrack !== currentTrack.value) {
             element.src = track.src
             loadedTrack = currentTrack.value
-            progress.value = 0 // nova faixa começa do zero
+            progress.value = 0
         }
 
         try {
             await element.play()
             isPlaying.value = true
         } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') return
+
             console.error('Não foi possível reproduzir a música:', error)
             isPlaying.value = false
         }
@@ -65,16 +64,14 @@ export function useHeader() {
         }
     }
 
-    const nextTrack = () => {
-        currentTrack.value = (currentTrack.value + 1) % musicList.length
+    const changeTrack = (step: number) => {
+        const total = musicList.length
+        currentTrack.value = (currentTrack.value + step + total) % total
         playMusic()
     }
 
-    const previousTrack = () => {
-        currentTrack.value =
-            (currentTrack.value - 1 + musicList.length) % musicList.length
-        playMusic()
-    }
+    const nextTrack = () => changeTrack(1)
+    const previousTrack = () => changeTrack(-1)
 
     return {
         musicList,

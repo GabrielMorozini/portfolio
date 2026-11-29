@@ -48,5 +48,10 @@
         "title": "Veridis Quo",
         "artist": "Daft Punk",
         "src": "/music/Veridis-Quo.mp3"
+    },
+    {
+        "title": "Jump",
+        "artist": "Eddie Van Halen",
+        "src": "/music/Jump.mp3"
     }
 ]

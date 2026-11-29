@@ -10,19 +10,7 @@
     margin: 10% 0;
 
     h2 {
-        font-family: $font-main;
-        color: $color-text;
-        font-size: clamp(2.5rem, 8vw, 5rem);
-        font-weight: 900;
-        letter-spacing: -0.02em;
-        line-height: 1;
-        text-transform: uppercase;
-        text-align: center;
-
-        text-shadow:
-            0 0 8px rgba($color-tertiary, 0.6),
-            0 0 20px rgba($color-tertiary, 0.5),
-            0 0 40px rgba($color-tertiary, 0.2);
+        @include section-title($color-tertiary);
 
         opacity: 0;
         translate: 0 1.5rem;
@@ -93,25 +81,25 @@
                 height: 4rem;
             }
 
-            .icon img.icon__outline,
-            .icon img.icon__color {
-                position: absolute !important;
+            .icon__outline,
+            .icon__color {
+                position: absolute;
                 top: 0;
                 left: 0;
-                width: 100% !important;
-                height: 100% !important;
+                width: 100%;
+                height: 100%;
                 transition:
                     opacity 0.5s ease,
                     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
                     filter 0.5s ease;
             }
 
-            .icon img.icon__outline {
+            .icon__outline {
                 filter: url(#outline-purple) drop-shadow(0 0 3px rgba($color-primary, 0.8));
                 opacity: 1;
             }
 
-            .icon img.icon__color {
+            .icon__color {
                 opacity: 0;
                 transform: scale(0.9);
             }
@@ -129,11 +117,11 @@
                     text-shadow: 0 0 10px color-mix(in srgb, var(--tech-main) 60%, transparent);
                 }
 
-                .icon img.icon__outline {
+                .icon__outline {
                     opacity: 0;
                 }
 
-                .icon img.icon__color {
+                .icon__color {
                     opacity: 1;
                     transform: scale(1);
                     filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tech-main) 70%, transparent));

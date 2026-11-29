@@ -1,7 +1,13 @@
+export type Tech =
+    | 'html' | 'css' | 'javascript' | 'scss' | 'typescript'
+    | 'php' | 'sql' | 'python' | 'java' | 'vue' | 'react'
+    | 'laravel' | 'spring-boot' | 'bootstrap' | 'linux'
+    | 'docker' | 'git' | 'gamemaker'
+
 export interface Skill {
     name: string
     file: string
-    tech: string
+    tech: Tech
     src: string
 }
 

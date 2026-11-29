@@ -1,8 +1,6 @@
 @use './__variables' as *;
 
 .projects {
-  --fade: 80px;
-
   padding: 3% 0;
   position: relative;
   z-index: 1;
@@ -12,16 +10,6 @@
   box-shadow:
     0 -10px 40px $black,
     0 20px 40px $black;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: var(--fade);
-    pointer-events: none;
-  }
 
   &::after {
     content: '';
@@ -35,18 +23,7 @@
   }
 
   h2 {
-    font-family: $font-main;
-    color: $color-text;
-    font-size: clamp(2.5rem, 8vw, 5rem);
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    text-transform: uppercase;
-    text-align: center;
-    text-shadow:
-      0 0 8px rgba($color-quaternary, 0.6),
-      0 0 20px rgba($color-quaternary, 0.5),
-      0 0 40px rgba($color-quaternary, 0.2);
+    @include section-title($color-quaternary);
   }
 }
 
@@ -188,7 +165,7 @@
     height: 100%;
     overflow: hidden;
     border-radius: 8px 8px 0 0;
-    background: #111;
+    background: $project-media-bg;
 
     &::before {
       content: '';
@@ -219,7 +196,7 @@
     padding: 1rem 1.25rem;
     overflow: hidden;
     border-radius: 0 0 8px 8px;
-    background: #000;
+    background: $black;
   }
 
   &__head {
@@ -240,7 +217,7 @@
   }
 
   &__status {
-    --status: #facc15;
+    --status: #{$status-in-progress};
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -264,22 +241,22 @@
     }
 
     &--in-progress {
-      --status: #facc15;
+      --status: #{$status-in-progress};
     }
 
     &--done {
-      --status: #22c55e;
+      --status: #{$status-done};
     }
 
     &--demo {
-      --status: #38bdf8;
+      --status: #{$status-demo};
     }
   }
 
   &__desc {
     margin: 0 0 0.75rem;
     font-size: clamp(0.8rem, 1.2vw, 1rem);
-    color: #b3b3b3;
+    color: $project-desc;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -299,7 +276,7 @@
     li {
       padding: 0.1rem 0.6rem;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.15);
+      background: $project-tag-bg;
     }
   }
 

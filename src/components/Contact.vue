@@ -27,32 +27,24 @@
 
           <li class="code-window__line">
             <code>
-              <span class="token--keyword">const</span> 
-              <span class="token--variable">contact</span> = {
+              <span class="token--keyword">const</span>  <span class="token--variable">contact</span> = {
             </code>
           </li>
 
           <li class="code-window__line code-window__line--indented">
             <code>
-              <span class="token--variable">name</span>: 
-              <span class="token--string">"{{ name }}"</span>,
-            </code>
+              <span class="token--variable">name</span>:<span class="token--string">"{{ name }}"</span>,</code>
           </li>
           <li class="code-window__line code-window__line--indented">
             <code>
-              <span class="token--variable">status</span>: 
-              <span class="token--string">"{{ status }}"</span>,
+              <span class="token--variable">status</span>:<span class="token--string">"{{ status }}"</span>,
             </code>
           </li>
 
           <li class="code-window__line code-window__line--indented">
             <code>
-              <span class="token--variable">channels</span>: 
-
-              <template v-for="(channel, index) in contactChannels" :key="channel.id">
-                <span class="token--string">"{{ channel.id }}"</span>
-                <template v-if="index < contactChannels.length - 1">, </template>
-</template>,
+              <span class="token--variable">channels</span>:<template v-for="(channel, index) in contactChannels" :key="channel.id">
+                <span class="token--string">"{{ channel.id }}"</span><template v-if="index < contactChannels.length - 1">, </template></template>,
 </code>
           </li>
 
@@ -69,9 +61,7 @@
           </li>
           <li class="code-window__line">
             <code>
-    <span class="token--variable">contact</span>.
-    <span class="token--function">open</span>(
-    <span class="token--string">"{{ activeChannel }}"</span>)
+    <span class="token--variable">contact</span>.<span class="token--function">open</span>(<span class="token--string">"{{ activeChannel }}"</span>)
   </code>
           </li>
         </ol>

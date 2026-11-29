@@ -61,35 +61,29 @@
       width: 0.5rem;
       height: 0.5rem;
       border-radius: 50%;
-      background: #22c55e;
+      background: $color-secondary;
     }
   }
 }
 
 .code-window {
-  --vsc-bg: #0b0b1e;
-  --vsc-bg-tabs: #070716;
-  --vsc-line: #26264a;
-  --vsc-muted: #5c6370;
-  --vsc-accent: #007acc;
-
   display: flex;
   flex: 1;
   flex-direction: column;
   min-width: 0;
   min-height: 320px;
   overflow: hidden;
-  background: var(--vsc-bg);
-  border: 1px solid var(--vsc-line);
+  background: $vsc-bg;
+  border: 1px solid $vsc-line;
   border-radius: 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
   font-size: 0.95rem;
-  color: #d4d4d4;
+  color: $white;
 
   &__tabs {
     display: flex;
-    background: var(--vsc-bg-tabs);
-    border-bottom: 1px solid var(--vsc-line);
+    background: $vsc-bg-tabs;
+    border-bottom: 1px solid $vsc-line;
   }
 
   &__tab {
@@ -98,14 +92,14 @@
     gap: 0.5rem;
     margin: 0;
     padding: 0.55rem 1rem;
-    background: var(--vsc-bg);
-    border-top: 2px solid var(--vsc-accent);
-    border-right: 1px solid var(--vsc-line);
+    background: $vsc-bg;
+    border-top: 2px solid $vsc-accent;
+    border-right: 1px solid $vsc-line;
     font-size: 0.85rem;
 
     &::before {
       content: 'JS';
-      color: #e5c07b;
+      color: $orange;
       font-size: 0.7rem;
       font-weight: 700;
     }
@@ -113,7 +107,7 @@
     &::after {
       content: '×';
       margin-left: 0.5rem;
-      color: var(--vsc-muted);
+      color: $vsc-muted;
       font-size: 1.1rem;
       line-height: 1;
     }
@@ -140,7 +134,7 @@
       left: -2.5rem;
       width: 1.5rem;
       text-align: right;
-      color: var(--vsc-muted);
+      color: $vsc-muted;
       user-select: none;
     }
 
@@ -155,7 +149,7 @@
       height: 1.1em;
       margin-left: 2px;
       vertical-align: text-bottom;
-      background: #aeafad;
+      background: $typist;
       animation: caret-blink 1.06s steps(1) infinite;
     }
   }
@@ -174,10 +168,10 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.7rem 1rem;
-    background: #11112b;
-    border: 1px solid var(--vsc-line);
+    background: $button;
+    border: 1px solid $vsc-line;
     border-radius: 6px;
-    color: #d4d4d4;
+    color: $typist;
     text-decoration: none;
     font-family: inherit;
     font-size: 0.9rem;
@@ -188,8 +182,8 @@
 
     &:hover,
     &:focus-visible {
-      background: #17173a;
-      border-color: var(--vsc-accent);
+      background: $button-hover;
+      border-color: $vsc-accent;
       transform: translateY(-1px);
       outline: none;
     }
@@ -206,32 +200,32 @@
     justify-content: flex-end;
     margin-top: auto;
     padding: 0.3rem 0.9rem;
-    background: var(--vsc-accent);
-    color: #fff;
+    background: $vsc-accent;
+    color: $white;
     font-size: 0.75rem;
   }
 }
 
 .token {
   &--comment {
-    color: #6a9955;
+    color: $comment;
     font-style: italic;
   }
 
   &--keyword {
-    color: #569cd6;
+    color: $keyword;
   }
 
   &--variable {
-    color: #9cdcfe;
+    color: $variable;
   }
 
   &--string {
-    color: #ce9178;
+    color: $color-string;
   }
 
   &--function {
-    color: #dcdcaa;
+    color: $function;
   }
 }
 
